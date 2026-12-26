@@ -1,0 +1,26 @@
+## Interface: 16001
+
+## Title: Leatrix Maps
+## Notes: curseforge.com/wow/addons/leatrix-maps
+
+## Version: 1.60.38-Forever-Rev5
+## Author: Leatrix
+## SavedVariables: LeaMapsDB
+## LoadSavedVariablesFirst: true
+
+## AddonCompartmentFunc:LeaMapsGlobalMiniBtnClickFunc
+## IconTexture: Interface\HELPFRAME\HelpIcon-Bug
+## X-Curse-Project-ID: 298842
+## OptionalDeps: ElvUI
+
+Leatrix_Maps_Library.lua
+Leatrix_Maps_Locale.lua
+Leatrix_Maps.xml
+Leatrix_Maps_Icons.lua
+Leatrix_Maps_Turtle.lua
+Leatrix_Maps_Lore_01.lua
+Leatrix_Maps_Lore_02.lua
+Leatrix_Maps_Lore_03.lua
+Leatrix_Maps_Reveal.lua
+Leatrix_Maps_Discovery.lua
+Leatrix_Maps.lua
