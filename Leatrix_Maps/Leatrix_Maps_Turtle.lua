@@ -407,21 +407,21 @@ Leatrix_Maps["TurtleVanillaBosses"] = {
 }
 
 -- High-res 1024x683 Vanilla dungeon maps with Turtle WoW custom wings seamlessly grafted onto the HD art
--- (stored in 1024x1024 power-of-2 TGA textures; v2 = 683/1024 = 0.666992)
+-- (stored in 2048x2048 power-of-2 BLP2 DXT1 textures; v2 = 1366/2048 = 0.666992)
 Leatrix_Maps["TurtleHDVanillaMaps"] = {
-	[291] = {tex = "Interface\\AddOns\\Leatrix_Maps\\turtle_maps_hd\\dm.tga",    tc = {0, 1, 0, 0.666992}},
-	[279] = {tex = "Interface\\AddOns\\Leatrix_Maps\\turtle_maps_hd\\wc.tga",    tc = {0, 1, 0, 0.666992}},
-	[310] = {tex = "Interface\\AddOns\\Leatrix_Maps\\turtle_maps_hd\\sfk.tga",   tc = {0, 1, 0, 0.666992}},
-	[222] = {tex = "Interface\\AddOns\\Leatrix_Maps\\turtle_maps_hd\\bfd.tga",   tc = {0, 1, 0, 0.666992}},
-	[302] = {tex = "Interface\\AddOns\\Leatrix_Maps\\turtle_maps_hd\\smgy.tga",  tc = {0, 1, 0, 0.666992}},
-	[303] = {tex = "Interface\\AddOns\\Leatrix_Maps\\turtle_maps_hd\\smlib.tga", tc = {0, 1, 0, 0.666992}},
-	[304] = {tex = "Interface\\AddOns\\Leatrix_Maps\\turtle_maps_hd\\smarm.tga", tc = {0, 1, 0, 0.666992}},
-	[301] = {tex = "Interface\\AddOns\\Leatrix_Maps\\turtle_maps_hd\\rfk.tga",   tc = {0, 1, 0, 0.666992}},
-	[300] = {tex = "Interface\\AddOns\\Leatrix_Maps\\turtle_maps_hd\\rfd.tga",   tc = {0, 1, 0, 0.666992}},
-	[219] = {tex = "Interface\\AddOns\\Leatrix_Maps\\turtle_maps_hd\\zf.tga",    tc = {0, 1, 0, 0.666992}},
-	[232] = {tex = "Interface\\AddOns\\Leatrix_Maps\\turtle_maps_hd\\mc.tga",    tc = {0, 1, 0, 0.666992}},
-	[248] = {tex = "Interface\\AddOns\\Leatrix_Maps\\turtle_maps_hd\\ony.tga",   tc = {0, 1, 0, 0.666992}},
-	[289] = {tex = "Interface\\AddOns\\Leatrix_Maps\\turtle_maps_hd\\bwl.tga",   tc = {0, 1, 0, 0.666992}},
+	[291] = {tex = "Interface\\AddOns\\Leatrix_Maps\\turtle_maps_hd\\dm.blp",    tc = {0, 1, 0, 0.666992}},
+	[279] = {tex = "Interface\\AddOns\\Leatrix_Maps\\turtle_maps_hd\\wc.blp",    tc = {0, 1, 0, 0.666992}},
+	[310] = {tex = "Interface\\AddOns\\Leatrix_Maps\\turtle_maps_hd\\sfk.blp",   tc = {0, 1, 0, 0.666992}},
+	[222] = {tex = "Interface\\AddOns\\Leatrix_Maps\\turtle_maps_hd\\bfd.blp",   tc = {0, 1, 0, 0.666992}},
+	[302] = {tex = "Interface\\AddOns\\Leatrix_Maps\\turtle_maps_hd\\smgy.blp",  tc = {0, 1, 0, 0.666992}},
+	[303] = {tex = "Interface\\AddOns\\Leatrix_Maps\\turtle_maps_hd\\smlib.blp", tc = {0, 1, 0, 0.666992}},
+	[304] = {tex = "Interface\\AddOns\\Leatrix_Maps\\turtle_maps_hd\\smarm.blp", tc = {0, 1, 0, 0.666992}},
+	[301] = {tex = "Interface\\AddOns\\Leatrix_Maps\\turtle_maps_hd\\rfk.blp",   tc = {0, 1, 0, 0.666992}},
+	[300] = {tex = "Interface\\AddOns\\Leatrix_Maps\\turtle_maps_hd\\rfd.blp",   tc = {0, 1, 0, 0.666992}},
+	[219] = {tex = "Interface\\AddOns\\Leatrix_Maps\\turtle_maps_hd\\zf.blp",    tc = {0, 1, 0, 0.666992}},
+	[232] = {tex = "Interface\\AddOns\\Leatrix_Maps\\turtle_maps_hd\\mc.blp",    tc = {0, 1, 0, 0.666992}},
+	[248] = {tex = "Interface\\AddOns\\Leatrix_Maps\\turtle_maps_hd\\ony.blp",   tc = {0, 1, 0, 0.666992}},
+	[289] = {tex = "Interface\\AddOns\\Leatrix_Maps\\turtle_maps_hd\\bwl.blp",   tc = {0, 1, 0, 0.666992}},
 }
 
 -- Fallback redrawn maps for custom Turtle WoW dungeons & raids (used if client lacks native interior tiles)
@@ -441,3 +441,73 @@ Leatrix_Maps["TurtleCustomFallbackMaps"] = {
 	[90013] = {tex = "Interface\\AddOns\\Leatrix_Maps\\turtle_maps\\EmeraldSanctum.blp",           tc = {0.0000, 1.0000, 0.0000, 1.0000}},
 	[90014] = {tex = "Interface\\AddOns\\Leatrix_Maps\\turtle_maps\\TimbermawHold.blp",            tc = {0.0000, 1.0000, 0.1797, 0.8203}},
 }
+
+
+-- Suppress stray continent/outdoor pins (e.g., Questie / HereBeDragons Eastern Kingdoms fallback)
+-- when WorldMapFrame is displaying a Micro or Orphan interior map like Scarlet Monastery lobby.
+do
+	local hiddenPins = {}
+	local function IsMicroOrOrphanMap(mapID)
+		if not mapID or not (C_Map and C_Map.GetMapInfo) then return false end
+		local ok, info = pcall(C_Map.GetMapInfo, mapID)
+		if not (ok and info and info.mapType) then return false end
+		local tM = (Enum and Enum.UIMapType and Enum.UIMapType.Micro) or 5
+		local tO = (Enum and Enum.UIMapType and Enum.UIMapType.Orphan) or 6
+		return info.mapType == tM or info.mapType == tO
+	end
+
+	local function RestoreHiddenPins()
+		for pin in pairs(hiddenPins) do
+			if pin and pin.SetAlpha then
+				pcall(pin.SetAlpha, pin, 1)
+			end
+			hiddenPins[pin] = nil
+		end
+	end
+
+	local function SweepMicroMapPins()
+		if not WorldMapFrame or not WorldMapFrame:IsShown() then return end
+		local curMapID = WorldMapFrame.GetMapID and WorldMapFrame:GetMapID() or WorldMapFrame.mapID
+		if not IsMicroOrOrphanMap(curMapID) then
+			RestoreHiddenPins()
+			return
+		end
+		local canvas = WorldMapFrame.GetCanvas and WorldMapFrame:GetCanvas()
+		if not canvas or not canvas.GetChildren then return end
+		for _, child in ipairs({canvas:GetChildren()}) do
+			if child and child:IsShown() then
+				local name = child.GetName and child:GetName() or ""
+				local isThirdPartyPin = (type(name) == "string" and (name:find("Questie", 1, true) or name:find("HBD", 1, true) or name:find("HandyNotes", 1, true)))
+					or (child.data and type(child.data) == "table" and child.data.UiMapID and child.data.UiMapID ~= curMapID)
+					or (child.UiMapID and child.UiMapID ~= curMapID)
+					or (child.mapID and child.mapID ~= curMapID)
+				if isThirdPartyPin then
+					pcall(child.SetAlpha, child, 0)
+					hiddenPins[child] = true
+				end
+			end
+		end
+	end
+
+	local function ScheduleSweep()
+		if C_Timer and C_Timer.After then
+			C_Timer.After(0, SweepMicroMapPins)
+			C_Timer.After(0.15, SweepMicroMapPins)
+		else
+			SweepMicroMapPins()
+		end
+	end
+
+	local f = CreateFrame("Frame")
+	f:RegisterEvent("PLAYER_ENTERING_WORLD")
+	f:SetScript("OnEvent", function(self)
+		self:UnregisterEvent("PLAYER_ENTERING_WORLD")
+		if WorldMapFrame then
+			if WorldMapFrame.OnMapChanged then
+				hooksecurefunc(WorldMapFrame, "OnMapChanged", ScheduleSweep)
+			end
+			WorldMapFrame:HookScript("OnShow", ScheduleSweep)
+			WorldMapFrame:HookScript("OnHide", RestoreHiddenPins)
+		end
+	end)
+end

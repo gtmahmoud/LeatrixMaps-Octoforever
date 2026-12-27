@@ -6619,15 +6619,6 @@
 				{509, "Ruins of Ahn'Qiraj"},
 				{531, "Temple of Ahn'Qiraj"},
 				{533, "Naxxramas"},
-				{2959, "City of Dalaran"},
-				{2998, "Excavation Site: Wetlands"},
-				{2999, "The Ruins of Lordaeron"},
-				{3065, "The Hall of Thanes"},
-				{2970, "The Drowned City"},
-				{3039, "Krol'dok Stronghold"},
-				{2994, "Alcaz Prison"},
-				{2974, "Blackmaw Hold"},
-				{3001, "The Shaper's Terrace"},
 				{90001, "Frostmane Hollow"},
 				{90002, "Dragonmaw Retreat"},
 				{90003, "Windhorn Canyon"},
@@ -6724,15 +6715,6 @@
 				[L["Zul'Farrak"]] = {209},
 				[L["Ahn'Qiraj"]] = {509, 531},
 				[L["Ragefire Chasm"]] = {389},
-				[L["City of Dalaran"]] = {2959},
-				[L["Excavation Site: Wetlands"]] = {2998},
-				[L["The Ruins of Lordaeron"]] = {2999},
-				[L["The Hall of Thanes"]] = {3065},
-				[L["The Drowned City"]] = {2970},
-				[L["Krol'dok Stronghold"]] = {3039},
-				[L["Alcaz Prison"]] = {2994},
-				[L["Blackmaw Hold"]] = {2974},
-				[L["Shaper's Terrace"]] = {3001},
 				[L["Frostmane Hollow"]] = {90001},
 				[L["Dragonmaw Retreat"]] = {90002},
 				[L["Windhorn Canyon"]] = {90003},
@@ -8805,6 +8787,16 @@
 				if LeaMapsLC.IsDungeonMapShown and LeaMapsLC.IsDungeonMapShown() then return end
 
 				local curMapID = WorldMapFrame.mapID or (WorldMapFrame.GetMapID and WorldMapFrame:GetMapID())
+				if curMapID and C_Map and C_Map.GetMapInfo then
+					local okM, mi = pcall(C_Map.GetMapInfo, curMapID)
+					if okM and mi and mi.mapType then
+						local mt = mi.mapType
+						local tD = (Enum and Enum.UIMapType and Enum.UIMapType.Dungeon) or 4
+						local tM = (Enum and Enum.UIMapType and Enum.UIMapType.Micro) or 5
+						local tO = (Enum and Enum.UIMapType and Enum.UIMapType.Orphan) or 6
+						if mt == tD or mt == tM or mt == tO then return end
+					end
+				end
 				local mapPins = curMapID and PinData[curMapID]
 				if not mapPins and curMapID and C_Map and C_Map.GetMapInfo and Leatrix_Maps["IconsByName"] then
 					local ok, mapInfo = pcall(C_Map.GetMapInfo, curMapID)
@@ -8816,19 +8808,21 @@
 				if mapPins then
 					for i = 1, #mapPins do
 						local pinInfo = mapPins[i]
-						if pinInfo and ShouldShow(pinInfo[1]) then
-							self:Add(pinInfo)
+						if pinInfo then
 							local k = pinInfo[1]
 							if k == "FlightA" or k == "FlightH" or k == "FlightN" then
 								staticFlights[#staticFlights + 1] = pinInfo
 							elseif k == "Spirit" then
 								staticSpirits[#staticSpirits + 1] = pinInfo
 							end
+							if ShouldShow(k) then
+								self:Add(pinInfo)
+							end
 						end
 					end
 				end
 
-				-- Dynamically add live server Flight Points ONLY for specific Zone maps (never World or Continent maps like Kalimdor/EK)
+				-- Dynamically add live server Flight Points for Zone maps (including capitals, skipping World/Continent maps)
 				local curMapInfo = curMapID and C_Map and C_Map.GetMapInfo and C_Map.GetMapInfo(curMapID)
 				local isZoneMap = curMapInfo and curMapInfo.mapType == ((Enum and Enum.UIMapType and Enum.UIMapType.Zone) or 3)
 				if isZoneMap and curMapID and LeaMapsLC["ShowFlightPoints"] == "On" and C_TaxiMap and C_TaxiMap.GetTaxiNodesForMap then
@@ -8836,11 +8830,26 @@
 					if ok and type(nodes) == "table" then
 						local fHorde = Enum and Enum.FlightPathFaction and Enum.FlightPathFaction.Horde or 0
 						local fAlliance = Enum and Enum.FlightPathFaction and Enum.FlightPathFaction.Alliance or 1
+						local fNeutral = Enum and Enum.FlightPathFaction and Enum.FlightPathFaction.Neutral or 2
 						for i = 1, #nodes do
 							local node = nodes[i]
-							if node and node.position and node.position.GetXY then
+							local nname = node and node.name
+							local skipNode = false
+							if not nname or type(nname) ~= "string" or LeaIsSecret(nname) or nname == "" then
+								skipNode = true
+							else
+								local nl = strlower(nname)
+								if nl:find("generic", 1, true) or nl:find("world target", 1, true)
+									or nl:find("quest -", 1, true) or nl:find("transport,", 1, true)
+									or nl:find("debug", 1, true) or nl:find("dummy", 1, true)
+									or nl:find("placeholder", 1, true) or nl:find("unused", 1, true)
+									or nl:find("programmer", 1, true) then
+									skipNode = true
+								end
+							end
+							if not skipNode and node and node.position and node.position.GetXY then
 								local nx, ny = node.position:GetXY()
-								if nx and ny and not LeaIsSecret(nx, ny) and nx > 0.04 and nx < 0.96 and ny > 0.04 and ny < 0.96 then
+								if nx and ny and not LeaIsSecret(nx, ny) and nx > 0.01 and nx < 0.99 and ny > 0.01 and ny < 0.99 then
 									local px, py = nx * 100, ny * 100
 									local dup = false
 									for j = 1, #staticFlights do
@@ -8849,11 +8858,28 @@
 										end
 									end
 									if not dup then
-										local fg = node.factionGroup
-										local kind = (fg == fHorde and "FlightH") or (fg == fAlliance and "FlightA") or "FlightN"
+										local fg = node.faction
+										if fg == nil then fg = node.factionGroup end
+										local kind
+										if fg == fHorde then
+											kind = "FlightH"
+										elseif fg == fAlliance then
+											kind = "FlightA"
+										elseif fg == fNeutral then
+											kind = "FlightN"
+										else
+											local an = type(node.atlasName) == "string" and strlower(node.atlasName) or ""
+											if an:find("horde", 1, true) then
+												kind = "FlightH"
+											elseif an:find("alliance", 1, true) then
+												kind = "FlightA"
+											else
+												kind = "FlightN"
+											end
+										end
 										local tex = (kind == "FlightH" and "TaxiNode_Horde") or (kind == "FlightA" and "TaxiNode_Alliance") or "TaxiNode_Neutral"
 										if ShouldShow(kind) then
-											local dynPin = {kind, px, py, node.name or L["Flight Master"], nil, tex, nil, nil}
+											local dynPin = {kind, px, py, nname, nil, tex, nil, nil}
 											self:Add(dynPin)
 											staticFlights[#staticFlights + 1] = dynPin
 										end

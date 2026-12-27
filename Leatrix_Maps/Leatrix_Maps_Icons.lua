@@ -38,8 +38,6 @@
 			{"Arrow", 80.7, 34.2, L["Western Plaguelands"], nil, arTex, nil, nil, nil, nil, nil, 0, 1422},
 			{"Arrow", 51.8, 68.8, L["Hillsbrad Foothills"], nil, arTex, nil, nil, nil, nil, nil, 3, 1424},
 			{"Arrow", 81.7, 77.5, L["Hillsbrad Foothills"], L["Ravenholdt Manor"], arTex, nil, nil, nil, nil, nil, 2.2, 1424},
-			{"PortalA", 12.0, 56.2, L["Portal to"] .. " " .. L["Stormwind"], nil, fATex, nil, nil, nil, nil, nil, 0, 1453},
-			{"Dungeon", 8.5, 59.3, L["City of Dalaran"], L["Dungeon"], dnTex, 28, 33},
 		},
 		--[[Arathi Highlands]] [1417] = {
 			{"FlightA", 45.8, 46.1, L["Refuge Pointe"] .. ", " .. L["Arathi"], nil, tATex, nil, nil},
@@ -50,6 +48,7 @@
 			{"Arrow", 29.6, 67.5, L["Faldir's Cove"], L["Just follow the path west"], arTex, nil, nil, nil, nil, nil, 1.9, 1417},
 		},
 		--[[Badlands]] [1418] = {
+			{"TravelH", 7.5, 48.0, L["Zeppelin to"] .. " " .. L["Orgrimmar"] .. ", " .. L["Durotar"], nil, fHTex, nil, nil, nil, nil, nil, 0, 1411},
 			{"Dungeon", 44.6, 12.1, L["Uldaman"], L["Dungeon"], dnTex, 41, 51},
 			{"FlightH", 4.1, 44.9, L["Kargath"] .. ", " .. L["Badlands"], nil, tHTex, nil, nil},
 			{"Spirit", 8.2, 55.5, L["Spirit Healer"], nil, spTex, nil, nil},
@@ -116,9 +115,9 @@
 			{"Arrow", 13.7, 46.2, L["Silverpine Forest"], nil, arTex, nil, nil, nil, nil, nil, 1.5, 1421},
 			{"Arrow", 81.0, 56.1, L["Arathi Highlands"], nil, arTex, nil, nil, nil, nil, nil, 4.1, 1417},
 			{"Arrow", 75.5, 24.6, L["Alterac Mountains"], L["Ravenholdt Manor"], arTex, nil, nil, nil, nil, nil, 0.0, 1416},
-			{"TravelA", 50.7, 70.4, L["Boat to"] .. " " .. L["Auberdine"] .. ", " .. L["Darkshore"] .. " " .. L["and onto"] .. " " .. L["Menethil Harbor"] .. ", " .. L["Wetlands"], nil, fATex, nil, nil, nil, nil, nil, 0, 1439},
 		},
 		--[[The Hinterlands]] [1425] = {
+			{"TravelH", 81.2, 79.4, L["Boat to"] .. " Sparkwater Port, " .. L["Durotar"], nil, fHTex, nil, nil, nil, nil, nil, 0, 1411},
 			{"WorldBoss", 62.3, 23.3, L["Lethon"], L["World Boss"], rdTex, 63, 63},
 			{"FlightA", 11.1, 46.1, L["Aerie Peak"] .. ", " .. L["The Hinterlands"], nil, tATex, nil, nil},
 			{"FlightH", 81.7, 81.9, L["Revantusk Village"] .. ", " .. L["The Hinterlands"], nil, tHTex, nil, nil},
@@ -218,7 +217,6 @@
 			{"Spirit", 30.0, 73.0, L["Spirit Healer"], nil, spTex, nil, nil},
 			{"Spirit", 38.4, 8.8, L["Spirit Healer"], nil, spTex, nil, nil},
 			{"Arrow", 39.2, 6.5, L["Duskwood"], nil, arTex, nil, nil, nil, nil, nil, 0, 1431},
-			{"Dungeon", 21.3, 27.8, L["The Drowned City"], L["Dungeon"], dnTex, 35, 40},
 
 		},
 		--[[Swamp of Sorrows]] [1435] = {
@@ -237,13 +235,11 @@
 		},
 		--[[Wetlands]] [1437] = {
 			{"FlightA", 9.5, 59.7, L["Menethil Harbor"] .. ", " .. L["Wetlands"], nil, tATex, nil, nil},
-			{"TravelA", 4.5, 56.7, L["Boat to"] .. " " .. L["Southshore"] .. ", " .. L["Hillsbrad"] .. " " .. L["and onto"] .. " " .. L["Auberdine"] .. ", " .. L["Darkshore"], nil, fATex, nil, nil, nil, nil, nil, 0, 1424},
 			{"TravelA", 4.7, 63.8, L["Boat to"] .. " " .. L["Theramore"] .. ", " .. L["Dustwallow Marsh"], nil, fATex, nil, nil, nil, nil, nil, 0, 1445},
 			{"Spirit", 11.5, 43.4, L["Spirit Healer"], nil, spTex, nil, nil},
 			{"Spirit", 49.5, 41.5, L["Spirit Healer"], nil, spTex, nil, nil},
 			{"Arrow", 51.3, 10.3, L["Arathi Highlands"], L["Thandol Span"], arTex, nil, nil, nil, nil, nil, 0, 1417},
 			{"Arrow", 56.0, 70.3, L["Loch Modan"], L["Dun Algaz"], arTex, nil, nil, nil, nil, nil, 1.8, 1432},
-			{"Dungeon", 47.8, 56.2, L["Excavation Site: Wetlands"], L["Dungeon"], dnTex, 24, 29},
 			{"Dungeon", 67.3, 63.3, L["Dragonmaw Retreat"], L["Dungeon"], dnTex, 25, 34},
 		},
 		--[[Stormwind City]] [1453] = {
@@ -258,13 +254,11 @@
 			{"FlightA", 55.9, 47.9, L["Ironforge"] .. ", " .. L["Dun Morogh"], nil, tATex, nil, nil},
 			{"TravelA", 73.0, 50.2, L["Tram to"] .. " " .. L["Dwarven District"] .. ", " .. L["Stormwind"], nil, fATex, nil, nil, nil, nil, nil, 0, 1453},
 			{"Arrow", 21.9, 77.5, L["Dun Morogh"], nil, arTex, nil, nil, nil, nil, nil, 2.2, 1426},
-			{"Dungeon", 27.7, 47.9, L["The Hall of Thanes"], L["Dungeon"], dnTex, 13, 18},
 		},
 		--[[Undercity]] [1458] = {
 			{"FlightH", 63.1, 48.3, L["Undercity"] .. ", " .. L["Tirisfal"], nil, tHTex, nil, nil},
 			{"Spirit", 67.7, 14.2, L["Spirit Healer"], nil, spTex, nil, nil},
 			{"Arrow", 66.2, 5.2, L["Tirisfal Glades"], nil, arTex, nil, nil, nil, nil, nil, 0, 1420},
-			{"Dungeon", 72.5, 11.4, L["The Ruins of Lordaeron"], L["Dungeon"], dnTex, 15, 20},
 
 		},
 
@@ -275,6 +269,9 @@
 		--[[Durotar]] [1411] = {
 			{"TravelH", 50.5, 12.7, L["Zeppelin to"] .. " " .. L["Grom'gol"] .. ", " .. L["Stranglethorn"], nil, fHTex, nil, nil, nil, nil, nil, 0, 1434},
 			{"TravelH", 51.0, 13.9, L["Zeppelin to"] .. " " .. L["Undercity"] .. ", " .. L["Tirisfal"], nil, fHTex, nil, nil, nil, nil, nil, 0, 1420},
+			{"TravelH", 41.5, 17.8, L["Zeppelin to"] .. " " .. L["Kargath"] .. ", " .. L["Badlands"], nil, fHTex, nil, nil, nil, nil, nil, 0, 1418},
+			{"TravelH", 41.5, 19.0, L["Zeppelin to"] .. " " .. L["Thunder Bluff"] .. ", " .. L["Mulgore"], nil, fHTex, nil, nil, nil, nil, nil, 0, 1456},
+			{"TravelH", 59.8, 23.6, L["Boat to"] .. " " .. L["Revantusk Village"] .. ", " .. L["The Hinterlands"], nil, fHTex, nil, nil, nil, nil, nil, 0, 1425},
 			{"Spirit", 44.2, 69.4, L["Spirit Healer"], nil, spTex, nil, nil},
 			{"Spirit", 47.0, 17.5, L["Spirit Healer"], nil, spTex, nil, nil},
 			{"Spirit", 53.5, 44.5, L["Spirit Healer"], nil, spTex, nil, nil},
@@ -322,9 +319,9 @@
 			{"Arrow", 43.3, 94.0, L["Ashenvale"], nil, arTex, nil, nil, nil, nil, nil, 4, 1440},
 			{"Arrow", 37.5, 94.8, L["Ashenvale"], nil, arTex, nil, nil, nil, nil, nil, 3.1, 1440},
 			{"Arrow", 27.7, 92.9, L["Ashenvale"], L["The Zoram Strand"], arTex, nil, nil, nil, nil, nil, 2.5, 1440},
-			{"TravelA", 32.3, 44.1, L["Boat to"] .. " " .. L["Menethil Harbor"] .. ", " .. L["Wetlands"] .. " " .. L["and onto"] .. " " .. L["Southshore"] .. ", " .. L["Hillsbrad"], nil, fATex, nil, nil, nil, nil, nil, 0, 1437},
+			{"TravelA", 32.3, 44.1, L["Boat to"] .. " " .. L["Stormwind City"], nil, fATex, nil, nil, nil, nil, nil, 0, 1453},
 			{"TravelA", 33.3, 39.8, L["Boat to"] .. " " .. L["Rut'theran Village"] .. ", " .. L["Teldrassil"], nil, fATex, nil, nil, nil, nil, nil, 0, 1438},
-			{"TravelA", 30.5, 40.9, L["Boat to"] .. " " .. L["Stormwind City"], nil, fATex, nil, nil, nil, nil, nil, 0, 1453},
+			{"TravelA", 30.5, 40.9, L["Boat to"] .. " " .. "Alah'Thalas, Thalassian Highlands", nil, fATex, nil, nil, nil, nil, nil, 0, nil},
 		},
 		--[[Ashenvale]] [1440] = {
 			{"WorldBoss", 94.2, 35.7, L["Taerar"], L["World Boss"], rdTex, 63, 63},
@@ -395,7 +392,6 @@
 			-- {"Dungeon", 77.1, 36.9, L["Dire Maul (East)"], L["The Hidden Reach (requires Crescent Key)"], dnTex, 56, 60},
 		},
 		--[[Dustwallow Marsh]] [1445] = {
-			{"Dungeon", 75.3, 14.1, L["Alcaz Prison"], L["Dungeon"], dnTex, 48, 53},
 			{"Raid", 52.6, 76.8, L["Onyxia's Lair"], L["Raid"], rdTex, 60, 60},
 			{"FlightA", 67.5, 51.2, L["Theramore"] .. ", " .. L["Dustwallow Marsh"], nil, tATex, nil, nil},
 			{"FlightH", 35.6, 31.8, L["Brackenwall Village"] .. ", " .. L["Dustwallow Marsh"], nil, tHTex, nil, nil},
@@ -417,7 +413,6 @@
 		--[[Azshara]] [1447] = {
 			{"WorldBoss", 56.9, 86.1, L["Azuregos"], L["World Boss"], rdTex, 63, 63},
 			{"WorldBoss", 69.0, 9.2, L["Cla'ckora"], L["World Boss"], rdTex, 63, 63},
-			{"Dungeon", 38.6, 33.2, L["Blackmaw Hold"], L["Dungeon"], dnTex, 55, 60},
 			{"Raid", 38.5, 34.1, L["Timbermaw Hold"], L["Raid"], rdTex, 60, 60},
 			{"FlightA", 11.9, 77.5, L["Talrendis Point"] .. ", " .. L["Azshara"], nil, tATex, nil, nil},
 			{"FlightH", 22.0, 49.7, L["Valormok"] .. ", " .. L["Azshara"], nil, tHTex, nil, nil},
@@ -436,7 +431,6 @@
 		},
 		--[[Un'Goro Crater]] [1449] = {
 			{"FlightN", 45.3, 6.0, L["Marshal's Refuge"] .. ", " .. L["Un'Goro Crater"], nil, tNTex, nil, nil},
-			{"Dungeon", 48.1, 6.1, L["Shaper's Terrace"], L["Dungeon"], dnTex, 58, 60},
 			{"Spirit", 80.0, 49.8, L["Spirit Healer"], nil, spTex, nil, nil},
 			{"Arrow", 70.5, 78.6, L["Tanaris"], nil, arTex, nil, nil, nil, nil, nil, 3.3, 1446},
 			{"Arrow", 29.4, 22.3, L["Silithus"], nil, arTex, nil, nil, nil, nil, nil, 0.9, 1451},
@@ -469,6 +463,7 @@
 			{"Arrow", 18.1, 60.6, L["The Barrens"], nil, arTex, nil, nil, nil, nil, nil, 2.1, 1413},
 		},
 		--[[Thunder Bluff]] [1456] = {
+			{"TravelH", 16.5, 23.0, L["Zeppelin to"] .. " " .. L["Orgrimmar"] .. ", " .. L["Durotar"], nil, fHTex, nil, nil, nil, nil, nil, 0, 1411},
 			{"FlightH", 46.7, 49.9, L["Thunder Bluff"] .. ", " .. L["Mulgore"], nil, tHTex, nil, nil},
 			{"Spirit", 56.5, 17.9, L["Spirit Healer"], nil, spTex, nil, nil},
 			{"Arrow", 35.7, 62.8, L["Mulgore"], L["South"], arTex, nil, nil, nil, nil, nil, 2.0, 1412},
@@ -481,8 +476,6 @@
 		},
 		--[[Mount Hyjal]] [2482] = {
 			{"Raid", 20.6, 60.6, L["Emerald Sanctum"], L["Raid"], rdTex, 60, 60},
-			{"FlightN", 68.6, 44.1, L["Summit of Eternity"] .. ", " .. L["Mount Hyjal"], nil, tNTex, nil, nil},
-			{"FlightN", 55.1, 82.5, L["Tainted Foothills"] .. ", " .. L["Mount Hyjal"], nil, tNTex, nil, nil},
 		},
 
 		----------------------------------------------------------------------
@@ -494,6 +487,12 @@
 
 	-- Dynamic zone-name fallback for custom Turtle WoW / OctoWoW zones with server-defined uiMapIDs
 	Leatrix_Maps["IconsByName"] = {
+		["alah'thalas"] = {
+			{"TravelA", 54.7, 6.5, L["Boat to"] .. " " .. L["Auberdine"] .. ", " .. L["Darkshore"], nil, fATex, nil, nil, nil, nil, nil, 0, 1439},
+		},
+		["thalassian highlands"] = {
+			{"TravelA", 53.1, 4.7, L["Boat to"] .. " " .. L["Auberdine"] .. ", " .. L["Darkshore"], nil, fATex, nil, nil, nil, nil, nil, 0, 1439},
+		},
 		["gilneas"] = {
 			{"Dungeon", 27.4, 30.1, L["Gilneas City"], L["Dungeon"], dnTex, 43, 49},
 		},
