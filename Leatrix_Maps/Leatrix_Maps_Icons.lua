@@ -321,7 +321,7 @@
 			{"Arrow", 27.7, 92.9, L["Ashenvale"], L["The Zoram Strand"], arTex, nil, nil, nil, nil, nil, 2.5, 1440},
 			{"TravelA", 32.3, 44.1, L["Boat to"] .. " " .. L["Stormwind City"], nil, fATex, nil, nil, nil, nil, nil, 0, 1453},
 			{"TravelA", 33.3, 39.8, L["Boat to"] .. " " .. L["Rut'theran Village"] .. ", " .. L["Teldrassil"], nil, fATex, nil, nil, nil, nil, nil, 0, 1438},
-			{"TravelA", 30.5, 40.9, L["Boat to"] .. " " .. "Alah'Thalas, Thalassian Highlands", nil, fATex, nil, nil, nil, nil, nil, 0, nil},
+			{"TravelA", 30.5, 40.9, L["Boat to"] .. " " .. "Alah'Thalas, Thalassian Highlands", nil, fATex, nil, nil, nil, nil, nil, 0, "Alah'Thalas"},
 		},
 		--[[Ashenvale]] [1440] = {
 			{"WorldBoss", 94.2, 35.7, L["Taerar"], L["World Boss"], rdTex, 63, 63},

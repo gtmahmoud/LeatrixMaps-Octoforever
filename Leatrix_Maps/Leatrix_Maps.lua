@@ -8372,6 +8372,7 @@
 				local kind = pinInfo[1]
 				if not pinInfo[13] then return false end
 				if kind == "Arrow" or kind == "PortalA" or kind == "PortalH" or kind == "PortalN" then return true end
+				if kind == "FlightA" or kind == "FlightH" or kind == "FlightN" then return true end
 				-- Trams, boats and zeppelins share the travel icon so they are found by their name
 				if (kind == "TravelA" or kind == "TravelH" or kind == "TravelN") and pinInfo[4] then
 					local name = pinInfo[4]
@@ -8678,7 +8679,44 @@
 					-- Zone crossing arrows, portals, trams, boats and zeppelins show their destination map (OpenWorldMap cannot be used in combat)
 					if not IsMapLink(pinInfo) or not C_Map.OpenWorldMap then return end
 					if InCombatLockdown() then return end
-					C_Map.OpenWorldMap(pinInfo[13])
+					local destID = pinInfo[13]
+					if type(destID) == "string" then
+						LeaMapsLC._destMapCache = LeaMapsLC._destMapCache or {}
+						local key = strlower(destID)
+						local resolved = LeaMapsLC._destMapCache[key]
+						if not resolved and C_Map and C_Map.GetMapChildrenInfo then
+							for _, rootID in ipairs({947, 1414, 1415}) do
+								local okC, children = pcall(C_Map.GetMapChildrenInfo, rootID, nil, true)
+								if okC and type(children) == "table" then
+									for _, child in ipairs(children) do
+										if child and child.mapID and type(child.name) == "string" and not LeaIsSecret(child.name) then
+											local cname = strlower(child.name)
+											if not LeaMapsLC._destMapCache[cname] then
+												LeaMapsLC._destMapCache[cname] = child.mapID
+											end
+										end
+									end
+								end
+							end
+							resolved = LeaMapsLC._destMapCache[key]
+						end
+						if not resolved and C_Map and C_Map.GetMapInfo then
+							for id = 1400, 3000 do
+								local okM, info = pcall(C_Map.GetMapInfo, id)
+								if okM and info and info.mapID and type(info.name) == "string" and not LeaIsSecret(info.name) then
+									if strlower(info.name) == key then
+										resolved = info.mapID
+										LeaMapsLC._destMapCache[key] = resolved
+										break
+									end
+								end
+							end
+						end
+						destID = resolved
+					end
+					if type(destID) == "number" then
+						C_Map.OpenWorldMap(destID)
+					end
 				end
 
 				-- Clicks on the click catcher (over the hovered clickable pin) never reach Blizzard's map
@@ -8879,7 +8917,12 @@
 										end
 										local tex = (kind == "FlightH" and "TaxiNode_Horde") or (kind == "FlightA" and "TaxiNode_Alliance") or "TaxiNode_Neutral"
 										if ShouldShow(kind) then
-											local dynPin = {kind, px, py, nname, nil, tex, nil, nil}
+											local dynPin
+											if strlower(nname):find("stormwind harbor", 1, true) then
+												dynPin = {kind, px, py, nname, "Flight to Balor", tex, nil, nil, nil, nil, nil, 0, "Balor"}
+											else
+												dynPin = {kind, px, py, nname, nil, tex, nil, nil}
+											end
 											self:Add(dynPin)
 											staticFlights[#staticFlights + 1] = dynPin
 										end
